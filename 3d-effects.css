@@ -1,0 +1,331 @@
+/* Enhanced 3D Effects for Illuminate Digital Solutions */
+/* Advanced 3D styles for all sections */
+
+/* 3D Background Layers */
+.section-3d-background {
+    position: relative;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+/* 3D Geometric Shapes */
+.geometric-shape {
+    position: absolute;
+    opacity: 0.1;
+    animation: float-3d 20s infinite ease-in-out;
+}
+
+.shape-cube {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transform-style: preserve-3d;
+    animation: rotate-cube 15s infinite linear;
+}
+
+.shape-sphere {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle at 30% 30%, #8b5cf6, #667eea);
+    border-radius: 50%;
+    animation: float-sphere 18s infinite ease-in-out;
+}
+
+.shape-pyramid {
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 70px solid rgba(102, 126, 234, 0.3);
+    animation: rotate-pyramid 12s infinite linear;
+}
+
+/* 3D Floating Elements */
+.floating-3d-element {
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: float-3d 25s infinite ease-in-out;
+}
+
+.floating-3d-element:nth-child(1) { animation-delay: 0s; }
+.floating-3d-element:nth-child(2) { animation-delay: 5s; }
+.floating-3d-element:nth-child(3) { animation-delay: 10s; }
+
+/* 3D Card Enhancements */
+.card-3d-enhanced {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.card-3d-enhanced:hover {
+    transform: rotateY(15deg) rotateX(10deg) translateZ(50px);
+}
+
+.card-3d-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    transform: translateZ(-1px);
+    border-radius: inherit;
+}
+
+/* 3D Card Enhancements */
+.card-3d-enhanced {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.card-3d-enhanced:hover {
+    transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) translateZ(20px);
+}
+
+.card-3d-enhanced::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #8b5cf6);
+    border-radius: 20px;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+.card-3d-enhanced:hover::after {
+    opacity: 1;
+}
+
+/* 3D Portfolio Items */
+.portfolio-item-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.4s ease;
+}
+
+.portfolio-item-3d:hover {
+    transform: perspective(1000px) rotateY(-10deg) translateZ(30px);
+}
+
+.portfolio-item-3d .portfolio-image {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+}
+
+.portfolio-item-3d .portfolio-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+.portfolio-item-3d:hover .portfolio-image::before {
+    opacity: 0.9;
+}
+
+/* 3D Portfolio Grid */
+.portfolio-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    perspective: 1000px;
+}
+
+.portfolio-grid-3d .portfolio-item {
+    transform-style: preserve-3d;
+    transition: all 0.4s ease;
+}
+
+.portfolio-grid-3d .portfolio-item:hover {
+    transform: translateZ(50px) rotateY(5deg);
+}
+
+/* 3D Services Grid */
+.services-grid-3d {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    perspective: 1000px;
+}
+
+.services-grid-3d .service-card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.4s ease;
+}
+
+.services-grid-3d .service-card:hover {
+    transform: translateZ(30px) rotateX(5deg);
+}
+
+/* 3D Contact Section */
+.contact-3d {
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.contact-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+    animation: pulse-3d 4s ease-in-out infinite;
+    z-index: 0;
+}
+
+.contact-3d-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* 3D Animations */
+@keyframes float-3d {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px) rotateZ(0deg);
+    }
+    25% {
+        transform: translateY(-20px) translateX(10px) rotateZ(90deg);
+    }
+    50% {
+        transform: translateY(-40px) translateX(-10px) rotateZ(180deg);
+    }
+    75% {
+        transform: translateY(-20px) translateX(10px) rotateZ(270deg);
+    }
+}
+
+@keyframes rotate-cube {
+    from {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+    to {
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
+
+@keyframes rotate-pyramid {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+@keyframes float-sphere {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+    }
+    50% {
+        transform: translateY(-30px) scale(1.1);
+    }
+}
+
+@keyframes rotate-3d {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse-3d {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* 3D Mouse Tracking Effects */
+.mouse-track-3d {
+    transition: transform 0.1s ease;
+}
+
+/* 3D Scroll Reveal */
+.reveal-3d {
+    opacity: 0;
+    transform: translateZ(-100px) rotateX(90deg);
+    transition: all 0.8s ease;
+}
+
+.reveal-3d.active {
+    opacity: 1;
+    transform: translateZ(0px) rotateX(0deg);
+}
+
+/* 3D Gradient Backgrounds */
+.gradient-3d-about {
+    background: 
+        linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%),
+        radial-gradient(circle at 30% 70%, rgba(139, 92, 246, 0.2) 0%, transparent 50%);
+}
+
+.gradient-3d-portfolio {
+    background: 
+        linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(78, 205, 196, 0.1) 100%),
+        radial-gradient(circle at 70% 30%, rgba(69, 183, 209, 0.2) 0%, transparent 50%);
+}
+
+.gradient-3d-services {
+    background: 
+        linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%),
+        radial-gradient(circle at 50% 50%, rgba(79, 172, 254, 0.2) 0%, transparent 50%);
+}
+
+.gradient-3d-contact {
+    background: 
+        linear-gradient(135deg, rgba(67, 233, 123, 0.1) 0%, rgba(56, 249, 215, 0.1) 100%),
+        radial-gradient(circle at 40% 60%, rgba(48, 207, 208, 0.2) 0%, transparent 50%);
+}
+
+/* Responsive 3D Effects */
+@media (max-width: 768px) {
+    .floating-3d-element,
+    .geometric-shape {
+        display: none;
+    }
+    
+    .card-3d-enhanced:hover,
+    .service-card-3d:hover,
+    .portfolio-item-3d:hover {
+        transform: none;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .floating-3d-element,
+    .geometric-shape,
+    [class*="float-"],
+    [class*="rotate-"] {
+        animation: none;
+    }
+    
+    .reveal-3d {
+        transition: none;
+    }
+}

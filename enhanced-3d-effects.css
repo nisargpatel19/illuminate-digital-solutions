@@ -1,0 +1,30 @@
+/* Enhanced 3D Effects for Illuminate Digital Solutions */
+/* Advanced 3D styles for all sections */
+
+/* 3D Background Layers */
+.section-3d-background {
+    position: relative;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+/* 3D Geometric Shapes */
+.geometric-shape {
+    position: absolute;
+    opacity: 0.1;
+    animation: float-3d 20s infinite ease-in-out;
+}
+
+.shape-cube {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transform-style: preserve-3d;
+    animation: rotate-cube 15s infinite linear;
+}
+
+.shape-sphere {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle at 30% 30%, #8b5cf6, #667eea);
+}
